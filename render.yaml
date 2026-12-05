@@ -1,0 +1,29 @@
+# Render blueprint for the API. Values marked sync: false are typed into Render's
+# dashboard and never stored in the repository.
+services:
+  - type: web
+    name: finmate-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn finmate.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.6
+      - key: TZ
+        value: Asia/Kolkata
+      - key: FINMATE_ENV
+        value: production
+      - key: FINMATE_SECRET
+        generateValue: true
+      - key: FINMATE_CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
