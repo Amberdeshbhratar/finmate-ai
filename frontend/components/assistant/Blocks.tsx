@@ -23,9 +23,9 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {block.items.map((s) => (
-            <div key={s.label} className="rounded-lg border border-line bg-surface p-3">
+            <div key={s.label} className="min-w-0 rounded-lg border border-line bg-surface p-2.5 md:p-3">
               <p className="text-xs text-muted">{s.label}</p>
-              <p className={clsx("tabular mt-1 text-lg font-semibold",
+              <p className={clsx("tabular mt-1 break-words text-base font-semibold md:text-lg",
                 s.tone === "income" ? "text-income" : s.tone === "expense" ? "text-expense" : "text-ink")}>{s.value}</p>
               <p className="mt-1 text-[11px] text-muted">{BASIS[s.basis]}{s.note ? ` · ${s.note}` : ""}</p>
             </div>

@@ -70,7 +70,7 @@ export function FlowCard({ initial, token, onValues }: {
   const render = (f: FlowField) => <Control key={f.name} f={f} id={`${initial.request_id}-${f.name}`} value={values[f.name]} onChange={(v) => set(f.name, v)} />;
 
   return (
-    <div className="mt-3 space-y-3 rounded-xl border border-line bg-surface-2/50 p-3 md:p-4">
+    <div className="mt-3 space-y-3 rounded-xl border border-line bg-surface-2/50 p-2.5 md:p-4">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold">{view.title}</h3>
         {pending && <span className="flex items-center gap-1 text-xs text-muted"><Loader2 className="h-3 w-3 animate-spin" aria-hidden />Updating</span>}

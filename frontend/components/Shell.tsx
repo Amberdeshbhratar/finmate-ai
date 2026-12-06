@@ -22,7 +22,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <UserProvider>
       <div className="min-h-screen md:flex">
         <Sidebar />
-        <main className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8">
+        <main className="min-w-0 flex-1 px-3 py-3 md:px-8 md:py-8">
           <div className="mx-auto max-w-6xl">{children}<SectionSuggestions /></div>
         </main>
       </div>
@@ -52,7 +52,7 @@ function Sidebar() {
   const { name, signOut } = useUser();
   return (
     <aside className="sticky top-0 z-10 border-b border-line bg-surface md:h-screen md:w-60 md:shrink-0 md:border-b-0 md:border-r">
-      <div className="flex items-center justify-between gap-3 px-4 py-3 md:block md:px-5 md:py-6">
+      <div className="flex items-center h-14 justify-between gap-3 px-4 md:block md:h-auto md:px-5 md:py-6">
         <Link href="/" className="flex items-center gap-2 font-semibold text-ink">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-on-brand">
             <Wallet className="h-4 w-4" aria-hidden />
@@ -63,7 +63,7 @@ function Sidebar() {
           <LogOut className="h-4 w-4" aria-hidden />Sign out
         </button>
       </div>
-      <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:px-3 md:pb-0">
+      <nav className="grid h-14 grid-cols-4 gap-1 px-2 pb-1.5 md:flex md:h-auto md:flex-col md:px-3 md:pb-0">
         {NAV.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? path === "/" : path.startsWith(href);
           return (
@@ -72,7 +72,7 @@ function Sidebar() {
               href={href}
               aria-current={active ? "page" : undefined}
               className={clsx(
-                "flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition",
+                "flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium transition md:flex-row md:justify-start md:gap-2.5 md:px-3 md:py-2 md:text-sm",
                 active ? "bg-brand-soft text-brand" : "text-muted hover:bg-surface-2 hover:text-ink",
               )}
             >

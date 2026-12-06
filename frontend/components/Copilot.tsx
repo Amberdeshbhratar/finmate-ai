@@ -215,17 +215,17 @@ export function Copilot() {
   }
 
   return (
-    <div className="flex h-[calc(100dvh-10rem)] min-h-[480px] flex-col md:h-[calc(100dvh-4rem)]">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div className="flex h-[calc(100dvh-8.6rem)] min-h-[420px] flex-col md:h-[calc(100dvh-4rem)]">
+      <div className="mb-2 flex items-center justify-between gap-2 md:mb-4 md:gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
+          <h1 className="flex items-center gap-2 text-lg font-semibold tracking-tight md:text-2xl">
             <Sparkles className="h-5 w-5 text-brand" aria-hidden />AI Copilot
           </h1>
-          <p className="mt-1 text-sm text-muted">Your records, your assumptions and projections are labelled separately.</p>
+          <p className="mt-1 hidden text-sm text-muted md:block">Your records, your assumptions and projections are labelled separately.</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => setShowList((v) => !v)} aria-expanded={showList}><History className="h-4 w-4" aria-hidden />History</Button>
-          <Button variant="outline" onClick={newChat} disabled={busy}><MessageSquarePlus className="h-4 w-4" aria-hidden />New chat</Button>
+          <Button variant="outline" onClick={() => setShowList((v) => !v)} aria-expanded={showList} aria-label="History"><History className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">History</span></Button>
+          <Button variant="outline" onClick={newChat} disabled={busy} aria-label="New chat"><MessageSquarePlus className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">New chat</span></Button>
         </div>
       </div>
 
@@ -251,21 +251,21 @@ export function Copilot() {
       )}
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-line bg-surface">
-        <div ref={scroller} className="flex-1 space-y-5 overflow-y-auto p-4 md:p-6" aria-live="polite">
+        <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto overflow-x-hidden p-3 md:space-y-5 md:p-6" aria-live="polite">
           {loadError && <p className="rounded-lg bg-warn-soft p-3 text-sm">{loadError}</p>}
           {messages.length === 0 && !loadError && (
-            <div className="mx-auto max-w-2xl py-4 text-center">
-              <div className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded-xl bg-brand-soft">
+            <div className="mx-auto max-w-2xl text-center md:py-4">
+              <div className="mx-auto mb-3 h-11 w-11 place-items-center md:grid rounded-xl bg-brand-soft">
                 <Sparkles className="h-5 w-5 text-brand" aria-hidden />
               </div>
               <p className="text-lg font-semibold">What would you like to do today?</p>
               <p className="mt-1 text-sm text-muted">Hi {name}, pick one or just type.</p>
-              <div className="mt-5 grid gap-2 text-left sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-2 gap-2 text-left md:mt-5">
                 {QUICK_ACTIONS.map(({ label, hint, prompt, icon: Icon }) => (
                   <button key={label} onClick={() => send(prompt)} disabled={busy}
-                          className="flex items-center gap-3 rounded-xl border border-line p-3 text-left transition hover:border-brand hover:bg-brand-soft">
+                          className="flex flex-col items-start gap-2 rounded-xl border border-line p-2.5 text-left sm:flex-row sm:items-center sm:gap-3 sm:p-3 transition hover:border-brand hover:bg-brand-soft">
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand"><Icon className="h-4 w-4" aria-hidden /></span>
-                    <span><span className="block text-sm font-medium">{label}</span><span className="block text-xs text-muted">{hint}</span></span>
+                    <span><span className="block text-sm font-medium">{label}</span><span className="hidden text-xs text-muted sm:block">{hint}</span></span>
                   </button>
                 ))}
               </div>
@@ -278,25 +278,25 @@ export function Copilot() {
           )}
           {messages.map((m, i) => m.role === "user" ? (
             <div key={m.id} className="flex justify-end">
-              <p className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-sm text-on-brand">{m.text}</p>
+              <p className="max-w-[85%] break-words rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-sm text-on-brand">{m.text}</p>
             </div>
           ) : <AssistantMessage key={m.id} m={m} token={token} busy={busy} remember={remember}
                  onAgain={messages[i - 1]?.role === "user" ? () => send(messages[i - 1].text) : undefined} />)}
         </div>
 
-        <div className="flex flex-wrap gap-2 border-t border-line px-3 pt-3">
+        <div className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto border-t border-line px-2 pt-2 md:px-3 md:pt-3">
           {([["Add expense", "Add an expense", Plus], ["Add goal", "Create a goal", Target],
-             ["Plan summary with charts", "Summarise my plan", PieIcon]] as const).map(([label, prompt, Icon]) => (
-            <Button key={label} type="button" variant="outline" className="text-xs" disabled={busy} onClick={() => send(prompt)}>
+             ["Plan summary", "Summarise my plan", PieIcon]] as const).map(([label, prompt, Icon]) => (
+            <Button key={label} type="button" variant="outline" className="shrink-0 whitespace-nowrap !rounded-full !px-3 !py-1.5 text-xs" disabled={busy} onClick={() => send(prompt)}>
               <Icon className="h-3.5 w-3.5" aria-hidden />{label}
             </Button>
           ))}
         </div>
 
-        <form onSubmit={submit} className="flex items-end gap-2 p-3">
+        <form onSubmit={submit} className="flex items-end gap-1.5 p-2 md:gap-2 md:p-3">
           <input ref={fileInput} type="file" accept=".csv" className="hidden"
                  onChange={(e) => { void attach(e.target.files?.[0]); e.target.value = ""; }} />
-          <Button type="button" variant="ghost" className="h-10 w-10 p-0" disabled={busy} aria-label="Attach CSV statement"
+          <Button type="button" variant="ghost" className="h-10 w-9 shrink-0 !p-0 md:w-10" disabled={busy} aria-label="Attach CSV statement"
                   onClick={() => fileInput.current?.click()}><Paperclip className="h-4 w-4" aria-hidden /></Button>
           <label htmlFor="copilot-input" className="sr-only">Ask FinMate</label>
           <textarea
@@ -306,10 +306,10 @@ export function Copilot() {
             maxLength={2000}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(input); } }}
-            placeholder="Add an expense, plan a trip, check an EMI…"
-            className="max-h-32 min-h-10 flex-1 resize-none rounded-lg bg-surface-2 px-3 py-2.5 text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30"
+            placeholder="Ask FinMate…"
+            className="max-h-32 min-h-10 min-w-0 flex-1 resize-none rounded-lg bg-surface-2 px-3 py-2.5 text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30"
           />
-          <Button type="submit" disabled={busy || !input.trim()} aria-label="Send" className="h-10 w-10 p-0">
+          <Button type="submit" disabled={busy || !input.trim()} aria-label="Send" className="h-10 w-10 shrink-0 !p-0">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <ArrowUp className="h-4 w-4" aria-hidden />}
           </Button>
         </form>
@@ -340,7 +340,7 @@ function AssistantMessage({ m, token, busy, onAgain, remember }: {
 
   return (
     <div className="flex gap-3">
-      <div className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-soft">
+      <div className="mt-0.5 hidden h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-soft sm:grid">
         <Sparkles className="h-3.5 w-3.5 text-brand" aria-hidden />
       </div>
       <div className={clsx("min-w-0 flex-1", !m.ui && "max-w-[90%]")}>

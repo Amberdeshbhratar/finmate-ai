@@ -65,3 +65,10 @@ body { -webkit-font-smoothing: antialiased; }
 .tabular { font-variant-numeric: tabular-nums; }
 
 input[type="range"] { accent-color: var(--brand); }
+
+/* Phones: 16px fields stop iOS from zooming in on focus; hide scrollbars on swipeable rows. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
