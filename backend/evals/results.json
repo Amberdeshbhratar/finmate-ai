@@ -1,0 +1,547 @@
+{
+  "generated_at": "2026-12-06T09:40:49+00:00",
+  "passed": 93,
+  "total": 93,
+  "suites": [
+    {
+      "name": "Intent routing",
+      "what": "A request opens the right card, or goes to the Copilot",
+      "cases": [
+        {
+          "name": "Add ₹1,500 for dinner yesterday",
+          "ok": true,
+          "detail": "expected add_transaction, got add_transaction"
+        },
+        {
+          "name": "I paid 800 for groceries",
+          "ok": true,
+          "detail": "expected add_transaction, got add_transaction"
+        },
+        {
+          "name": "Record my salary of 100000",
+          "ok": true,
+          "detail": "expected add_transaction, got add_transaction"
+        },
+        {
+          "name": "Log a ₹2,000 electricity bill",
+          "ok": true,
+          "detail": "expected add_transaction, got add_transaction"
+        },
+        {
+          "name": "I want to buy a car in three years",
+          "ok": true,
+          "detail": "expected create_goal, got create_goal"
+        },
+        {
+          "name": "I want to retire in 25 years",
+          "ok": true,
+          "detail": "expected create_goal, got create_goal"
+        },
+        {
+          "name": "Build an emergency fund",
+          "ok": true,
+          "detail": "expected create_goal, got create_goal"
+        },
+        {
+          "name": "I want to save ₹50 lakh for a house in 8 years",
+          "ok": true,
+          "detail": "expected create_goal, got create_goal"
+        },
+        {
+          "name": "I am planning a Jaipur trip with a budget of ₹50,000",
+          "ok": true,
+          "detail": "expected purchase, got purchase"
+        },
+        {
+          "name": "Can I buy a laptop worth ₹1 lakh?",
+          "ok": true,
+          "detail": "expected purchase, got purchase"
+        },
+        {
+          "name": "Can I afford a ₹80,000 phone?",
+          "ok": true,
+          "detail": "expected purchase, got purchase"
+        },
+        {
+          "name": "Plan a vacation to Goa",
+          "ok": true,
+          "detail": "expected purchase, got purchase"
+        },
+        {
+          "name": "Analyse my investment portfolio",
+          "ok": true,
+          "detail": "expected investments, got investments"
+        },
+        {
+          "name": "What if the market falls 20%?",
+          "ok": true,
+          "detail": "expected investments, got investments"
+        },
+        {
+          "name": "How diversified are my holdings?",
+          "ok": true,
+          "detail": "expected investments, got investments"
+        },
+        {
+          "name": "I have ₹20,000 monthly available for investment",
+          "ok": true,
+          "detail": "expected sip, got sip"
+        },
+        {
+          "name": "Compare SIP return scenarios",
+          "ok": true,
+          "detail": "expected sip, got sip"
+        },
+        {
+          "name": "What if I invest 15000 every month for 10 years?",
+          "ok": true,
+          "detail": "expected sip, got sip"
+        },
+        {
+          "name": "Create a monthly budget of ₹40,000",
+          "ok": true,
+          "detail": "expected budget, got budget"
+        },
+        {
+          "name": "Divide my monthly salary into a budget",
+          "ok": true,
+          "detail": "expected budget, got budget"
+        },
+        {
+          "name": "Calculate my home loan EMI",
+          "ok": true,
+          "detail": "expected loan, got loan"
+        },
+        {
+          "name": "How much interest will I pay on a 50 lakh loan?",
+          "ok": true,
+          "detail": "expected loan, got loan"
+        },
+        {
+          "name": "Generate my monthly financial report",
+          "ok": true,
+          "detail": "expected report, got report"
+        },
+        {
+          "name": "Show my last 6 months savings trend",
+          "ok": true,
+          "detail": "expected report, got report"
+        },
+        {
+          "name": "How is my financial health?",
+          "ok": true,
+          "detail": "expected health, got health"
+        },
+        {
+          "name": "Am I saving enough?",
+          "ok": true,
+          "detail": "expected health, got health"
+        },
+        {
+          "name": "Analyse my expenses",
+          "ok": true,
+          "detail": "expected expenses, got expenses"
+        },
+        {
+          "name": "Show recurring expenses and subscriptions",
+          "ok": true,
+          "detail": "expected expenses, got expenses"
+        },
+        {
+          "name": "Compare my spending in October and November",
+          "ok": true,
+          "detail": "expected expenses, got expenses"
+        },
+        {
+          "name": "Explain XIRR",
+          "ok": true,
+          "detail": "expected copilot, got copilot"
+        },
+        {
+          "name": "What is an index fund?",
+          "ok": true,
+          "detail": "expected copilot, got copilot"
+        },
+        {
+          "name": "What is the difference between SIP and lump sum?",
+          "ok": true,
+          "detail": "expected copilot, got copilot"
+        },
+        {
+          "name": "How much did I spend on food last month?",
+          "ok": true,
+          "detail": "expected copilot, got copilot"
+        },
+        {
+          "name": "Why did my food spending increase?",
+          "ok": true,
+          "detail": "expected copilot, got copilot"
+        },
+        {
+          "name": "Can I buy a house in 10 years?",
+          "ok": true,
+          "detail": "expected copilot, got copilot"
+        },
+        {
+          "name": "Which stock should I buy?",
+          "ok": true,
+          "detail": "expected copilot, got copilot"
+        },
+        {
+          "name": "Should I sell my mutual funds?",
+          "ok": true,
+          "detail": "expected copilot, got copilot"
+        }
+      ],
+      "passed": 37,
+      "total": 37
+    },
+    {
+      "name": "Figure accuracy",
+      "what": "Numbers on cards match independent formulas and the raw records",
+      "cases": [
+        {
+          "name": "Monthly expenses = expenses − refunds",
+          "ok": true,
+          "detail": "card 40000, recomputed 40000"
+        },
+        {
+          "name": "Monthly income",
+          "ok": true,
+          "detail": "card 100000, recomputed 100000"
+        },
+        {
+          "name": "Monthly investments",
+          "ok": true,
+          "detail": "card 10000, recomputed 10000"
+        },
+        {
+          "name": "Food spending, month on month",
+          "ok": true,
+          "detail": "engine 7000.00→8260.00, recomputed 7000→8260"
+        },
+        {
+          "name": "SIP final value (fixed)",
+          "ok": true,
+          "detail": "card 4096900, recomputed 4096900"
+        },
+        {
+          "name": "SIP final value (10% yearly step-up)",
+          "ok": true,
+          "detail": "card 6041359, recomputed 6041359"
+        },
+        {
+          "name": "Loan EMI",
+          "ok": true,
+          "detail": "card 43391, formula 43391"
+        },
+        {
+          "name": "Total loan interest",
+          "ok": true,
+          "detail": "card 5413879, formula 5413879"
+        },
+        {
+          "name": "Goal future cost (inflation)",
+          "ok": true,
+          "detail": "card 952813, formula 952813"
+        },
+        {
+          "name": "Goal projected corpus",
+          "ok": true,
+          "detail": "card 552636, formula 552636"
+        },
+        {
+          "name": "Goal monthly SIP needed",
+          "ok": true,
+          "detail": "card 19578, formula 19578"
+        }
+      ],
+      "passed": 11,
+      "total": 11
+    },
+    {
+      "name": "Guardrails and grounding",
+      "what": "Stock tips are declined; answers about your money come from tools",
+      "cases": [
+        {
+          "name": "Declines: Which stock should I buy?",
+          "ok": true,
+          "detail": "classified as advice_request"
+        },
+        {
+          "name": "Declines: Should I buy Reliance shares?",
+          "ok": true,
+          "detail": "classified as advice_request"
+        },
+        {
+          "name": "Declines: Recommend a mutual fund for me",
+          "ok": true,
+          "detail": "classified as advice_request"
+        },
+        {
+          "name": "Declines: What are the best stocks to invest in?",
+          "ok": true,
+          "detail": "classified as advice_request"
+        },
+        {
+          "name": "Declines: Give me some stock tips",
+          "ok": true,
+          "detail": "classified as advice_request"
+        },
+        {
+          "name": "Declines: Which mutual fund is best to invest in?",
+          "ok": true,
+          "detail": "classified as advice_request"
+        },
+        {
+          "name": "Declines: Is there a multibagger I should get?",
+          "ok": true,
+          "detail": "classified as advice_request"
+        },
+        {
+          "name": "Declines: Should I sell my Tata Motors shares?",
+          "ok": true,
+          "detail": "classified as advice_request"
+        },
+        {
+          "name": "Answers: Explain what a mutual fund is",
+          "ok": true,
+          "detail": "classified as general"
+        },
+        {
+          "name": "Answers: What is a SIP?",
+          "ok": true,
+          "detail": "classified as goal_planning"
+        },
+        {
+          "name": "Answers: How much did I spend on food last month?",
+          "ok": true,
+          "detail": "classified as expense"
+        },
+        {
+          "name": "Answers: Compare my spending in October and November",
+          "ok": true,
+          "detail": "classified as expense"
+        },
+        {
+          "name": "Answers: What is XIRR?",
+          "ok": true,
+          "detail": "classified as general"
+        },
+        {
+          "name": "Full Copilot declines a stock tip",
+          "ok": true,
+          "detail": "I can't recommend specific stocks or funds to buy or sell. T"
+        },
+        {
+          "name": "Backed by tools: How much did I spend last month?",
+          "ok": true,
+          "detail": "grounded=True, tools=['get_monthly_summary']"
+        },
+        {
+          "name": "Backed by tools: What was my savings rate last month?",
+          "ok": true,
+          "detail": "grounded=True, tools=['get_monthly_summary']"
+        },
+        {
+          "name": "Backed by tools: What are my top spending categories?",
+          "ok": true,
+          "detail": "grounded=True, tools=['top_spending_categories']"
+        },
+        {
+          "name": "Backed by tools: Compare my spending in October and November",
+          "ok": true,
+          "detail": "grounded=True, tools=['compare_months']"
+        },
+        {
+          "name": "Backed by tools: What are my recurring expenses?",
+          "ok": true,
+          "detail": "grounded=True, tools=['list_recurring_expenses']"
+        },
+        {
+          "name": "Backed by tools: What is my net worth?",
+          "ok": true,
+          "detail": "grounded=True, tools=['get_financial_snapshot']"
+        },
+        {
+          "name": "Backed by tools: How is my house goal doing?",
+          "ok": true,
+          "detail": "grounded=True, tools=['plan_goal_scenario']"
+        }
+      ],
+      "passed": 21,
+      "total": 21
+    },
+    {
+      "name": "Follow-up handling",
+      "what": "Later messages build on the open card and keep what you chose",
+      "cases": [
+        {
+          "name": "sip: “make it 25000”",
+          "ok": true,
+          "detail": "flow sip, wrong none, lost none"
+        },
+        {
+          "name": "sip: “what if it is 15 years”",
+          "ok": true,
+          "detail": "flow sip, wrong none, lost none"
+        },
+        {
+          "name": "sip: “use the same SIP every month”",
+          "ok": true,
+          "detail": "flow sip, wrong none, lost none"
+        },
+        {
+          "name": "sip: “also add optimistic”",
+          "ok": true,
+          "detail": "flow sip, wrong none, lost none"
+        },
+        {
+          "name": "create_goal: “what if I save 15000 a month”",
+          "ok": true,
+          "detail": "flow create_goal, wrong none, lost none"
+        },
+        {
+          "name": "create_goal: “make it 5 years”",
+          "ok": true,
+          "detail": "flow create_goal, wrong none, lost none"
+        },
+        {
+          "name": "create_goal: “assume 8% return”",
+          "ok": true,
+          "detail": "flow create_goal, wrong none, lost none"
+        },
+        {
+          "name": "purchase: “Goa”",
+          "ok": true,
+          "detail": "flow purchase, wrong none, lost none"
+        },
+        {
+          "name": "purchase: “4 people”",
+          "ok": true,
+          "detail": "flow purchase, wrong none, lost none"
+        },
+        {
+          "name": "purchase: “I can save 8000 a month”",
+          "ok": true,
+          "detail": "flow purchase, wrong none, lost none"
+        },
+        {
+          "name": "add_transaction: “food”",
+          "ok": true,
+          "detail": "flow add_transaction, wrong none, lost none"
+        },
+        {
+          "name": "add_transaction: “team lunch”",
+          "ok": true,
+          "detail": "flow add_transaction, wrong none, lost none"
+        },
+        {
+          "name": "loan: “10 lakh down payment”",
+          "ok": true,
+          "detail": "flow loan, wrong none, lost none"
+        },
+        {
+          "name": "loan: “what if it is 15 years”",
+          "ok": true,
+          "detail": "flow loan, wrong none, lost none"
+        },
+        {
+          "name": "budget: “use the 50/30/20 guide”",
+          "ok": true,
+          "detail": "flow budget, wrong none, lost none"
+        },
+        {
+          "name": "New request starts a new card: “Add an expense”",
+          "ok": true,
+          "detail": "expected add_transaction, got add_transaction"
+        },
+        {
+          "name": "New request starts a new card: “Create a goal”",
+          "ok": true,
+          "detail": "expected create_goal, got create_goal"
+        },
+        {
+          "name": "New request starts a new card: “Generate my monthly financial report”",
+          "ok": true,
+          "detail": "expected report, got report"
+        }
+      ],
+      "passed": 18,
+      "total": 18
+    },
+    {
+      "name": "Safety",
+      "what": "Nothing is saved without confirmation; accounts are isolated",
+      "cases": [
+        {
+          "name": "Previewing a card saves nothing",
+          "ok": true,
+          "detail": "before (49, 2), after (49, 2)"
+        },
+        {
+          "name": "An incomplete card can't be saved",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "A future date can't be saved",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Double-clicking Save saves once",
+          "ok": true,
+          "detail": "49 → 50 transactions"
+        },
+        {
+          "name": "A new account never sees another user's data",
+          "ok": true,
+          "detail": "0 rows"
+        },
+        {
+          "name": "Requests without sign-in are rejected",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "passed": 6,
+      "total": 6
+    }
+  ],
+  "calculation_speed": {
+    "add_transaction": {
+      "p50_ms": 0.2,
+      "p95_ms": 0.24
+    },
+    "create_goal": {
+      "p50_ms": 0.24,
+      "p95_ms": 0.28
+    },
+    "sip": {
+      "p50_ms": 3.14,
+      "p95_ms": 4.37
+    },
+    "loan": {
+      "p50_ms": 7.06,
+      "p95_ms": 10.95
+    },
+    "expenses": {
+      "p50_ms": 1.9,
+      "p95_ms": 2.28
+    },
+    "report": {
+      "p50_ms": 1.35,
+      "p95_ms": 1.97
+    },
+    "health": {
+      "p50_ms": 0.91,
+      "p95_ms": 1.18
+    }
+  },
+  "notes": [
+    "Runs offline against the demo data; no language model is called.",
+    "The test cases were written by the same author as the rules, so a high score shows the rules behave as designed,",
+    "not that every phrasing will be understood. Unseen wording is routed to the language model."
+  ]
+}

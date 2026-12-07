@@ -10,12 +10,12 @@ import { inr, inrCompact } from "@/lib/format";
 
 const COLORS = ["--c1", "--c2", "--c3", "--c4", "--c5", "--c6", "--c7", "--c8"].map((v) => `var(${v})`);
 const axis = { fontSize: 11, fill: "var(--muted)" };
-const tooltip = {
+const tooltipFor = (plain: boolean) => ({
   contentStyle: { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 },
   itemStyle: { color: "var(--text)" },
-  formatter: (v: unknown) => inr(Number(v)),
-};
-const BASIS = { actual: "From records", assumption: "Your input", projection: "Projection" };
+  formatter: (v: unknown) => (plain ? String(v) : inr(Number(v))),
+});
+const BASIS = { actual: "From records", assumption: "Your input", projection: "Projection", measured: "Measured" };
 
 export function BlockView({ block }: { block: Block }) {
   switch (block.type) {
@@ -98,11 +98,13 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 
 function Chart({ block }: { block: Extract<Block, { type: "chart" }> }) {
   const { data, series, kind } = block;
+  const plain = block.unit === "number";      // counts and milliseconds, not rupees
+  const tooltip = tooltipFor(plain);
   const legend = <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 11 }} />;
   const frame = [
     <CartesianGrid key="g" vertical={false} stroke="var(--border)" />,
     <XAxis key="x" dataKey="x" tick={axis} axisLine={false} tickLine={false} />,
-    <YAxis key="y" tick={axis} axisLine={false} tickLine={false} tickFormatter={inrCompact} width={56} />,
+    <YAxis key="y" tick={axis} axisLine={false} tickLine={false} tickFormatter={plain ? undefined : inrCompact} width={56} />,
     <Tooltip key="t" {...tooltip} />,
   ];
   return (

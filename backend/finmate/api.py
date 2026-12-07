@@ -6,6 +6,8 @@ Auth: username/password or Google sign-in (finmate/auth.py).
 import json
 import logging
 import os
+import time
+from pathlib import Path as FilePath
 import secrets
 import threading
 from contextlib import asynccontextmanager
@@ -29,6 +31,7 @@ from finmate import services as svc
 from finmate.calc import TxnKind, goal_projection, plan_goal
 from finmate.copilot.graph import _text, answer_from_state, build_copilot, get_llm
 from finmate.env import load_env
+from finmate.metrics import Metrics
 from finmate.imports.graph import build_import_graph, pending_review
 from finmate.imports.parser import MAX_BYTES, MAX_ROWS
 from finmate.persistence import open_checkpointer
@@ -141,6 +144,21 @@ def create_app(store: Store | None = None, llm: BaseChatModel | None = _UNSET,
         allow_methods=["*"], allow_headers=["*"],
     )
     app.state.store, app.state.copilot = store, copilot
+    metrics = Metrics()
+
+    @app.middleware("http")
+    async def time_requests(request, call_next):
+        # For streamed answers this is the time to the first byte; Copilot totals are recorded separately.
+        start = time.perf_counter()
+        status = 500
+        try:
+            response = await call_next(request)
+            status = response.status_code
+            return response
+        finally:
+            route = request.scope.get("route")
+            if request.method != "OPTIONS" and route is not None:
+                metrics.request(route.path, status, (time.perf_counter() - start) * 1000)
 
     def ensure_user(user_id: str, name: str) -> None:
         # Financial records are in memory, so a returning account starts empty after a restart.
@@ -378,6 +396,18 @@ def create_app(store: Store | None = None, llm: BaseChatModel | None = _UNSET,
 
         return events()
 
+    # -- metrics --------------------------------------------------------
+    @app.get("/api/metrics")
+    def live_metrics(user_id: User):
+        return metrics.snapshot()
+
+    @app.get("/api/metrics/quality")
+    def quality_report(user_id: User):
+        path = FilePath(__file__).resolve().parents[1] / "evals" / "results.json"
+        if not path.is_file():
+            raise HTTPException(404, "No quality report has been generated yet")
+        return json.loads(path.read_text(encoding="utf-8"))
+
     # -- copilot ------------------------------------------------------
     @app.post("/api/copilot/chat")
     def chat(user_id: User, body: ChatIn):
@@ -422,7 +452,23 @@ def create_app(store: Store | None = None, llm: BaseChatModel | None = _UNSET,
                 yield sse("error", {"message": "The copilot hit an error. Please try again."})
             yield sse("done", {})
 
-        return StreamingResponse(flow_events(user_id, body, config, sse) or events(), media_type="text/event-stream",
+        cards = flow_events(user_id, body, config, sse)
+
+        def timed(source: Iterator[str], kind: str) -> Iterator[str]:
+            start, first, intent, failed = time.perf_counter(), None, None, False
+            try:
+                for chunk in source:
+                    if first is None:
+                        first = (time.perf_counter() - start) * 1000
+                    if chunk.startswith("event: intent"):
+                        intent = json.loads(chunk.split("data: ", 1)[1]).get("intent")
+                    failed = failed or chunk.startswith("event: error")
+                    yield chunk
+            finally:
+                metrics.copilot(kind, intent, first, (time.perf_counter() - start) * 1000, failed)
+
+        return StreamingResponse(timed(cards, "card") if cards is not None else timed(events(), "model"),
+                                 media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
     @app.get("/api/copilot/history")

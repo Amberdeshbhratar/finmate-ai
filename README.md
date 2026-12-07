@@ -32,6 +32,31 @@ address in Google. Step-by-step instructions and known limits are in [DEPLOY.md]
 
 Secrets are entered in each host's dashboard and are never committed.
 
+## Quality and performance metrics
+
+A summary for reviewers is in [docs/FinMate-AI-Quality-and-Performance-Report.pdf](docs/FinMate-AI-Quality-and-Performance-Report.pdf).
+The numbers come from the code in this repository.
+
+**Copilot quality** (`backend/evals`, offline, no language model or database needed):
+
+    cd backend
+    python -m evals.run        # writes evals/results.json and evals/REPORT.md
+
+| Suite | What it checks |
+|---|---|
+| Intent routing | 37 labelled requests open the right card, or go to the Copilot |
+| Figure accuracy | Card numbers match independent formulas (EMI, SIP, goal inflation) and totals recomputed from raw records |
+| Guardrails and grounding | Stock-tip requests are declined; answers about your money are backed by tool calls |
+| Follow-up handling | A later message changes the open card and keeps what you chose |
+| Safety | Previews save nothing, a double click saves once, new accounts see no one else's data |
+
+The same suites run in `pytest`, so a change that breaks them fails the build. The test cases were written by the
+same author as the rules, so a high score shows the rules behave as designed, not that every phrasing is understood.
+
+**Live service metrics** (`/api/metrics`, signed-in users only): request counts, error rate, p50/p95/p99 response
+times, per-endpoint timings, and Copilot time to first reply for card answers versus language-model answers.
+Only counts and timings are kept in memory: no messages, amounts or user ids. They reset when the server restarts.
+
 ## Run locally
 
 See [backend/README.md](backend/README.md), then [frontend/README.md](frontend/README.md).

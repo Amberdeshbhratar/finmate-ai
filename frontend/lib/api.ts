@@ -98,9 +98,9 @@ export interface FlowField {
 }
 
 export type Block =
-  | { type: "stats"; items: { label: string; value: string; basis: "actual" | "assumption" | "projection"; tone?: string | null; note?: string | null }[] }
+  | { type: "stats"; items: { label: string; value: string; basis: "actual" | "assumption" | "projection" | "measured"; tone?: string | null; note?: string | null }[] }
   | { type: "table"; title: string; columns: string[]; rows: string[][] }
-  | { type: "chart"; title: string; kind: "line" | "bar" | "donut"; data: Record<string, string | number>[]; series: string[] }
+  | { type: "chart"; title: string; kind: "line" | "bar" | "donut"; unit?: "number"; data: Record<string, string | number>[]; series: string[] }
   | { type: "progress"; title: string; items: { label: string; pct: number; note: string }[] }
   | { type: "insights"; title: string; items: string[] }
   | { type: "notice"; tone: "info" | "warn" | "good"; text: string };

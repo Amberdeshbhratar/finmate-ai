@@ -96,7 +96,7 @@ def detect(text: str, today: date) -> tuple[str, dict] | None:
         return "investments", {"fall_pct": int(fall.group(1)) if fall else 20}
     if has(r"\bsip\b|available for invest|return scenarios?|compare investments|invest(ing)? .*(monthly|every month|a month)") \
             and not has(r"target|corpus of|goal|retire|house") \
-            and not (has(r"^what if i invest") and "sip" not in t):   # a follow-up about the last goal
+            and not (has(r"^what if i invest") and "sip" not in t and years is None):   # a follow-up about the last goal
         step = re.search(r"(\d{1,2})\s*%\s*(?:every|each|per|a)\s*year|by\s+(\d{1,2})\s*%", t)
         return "sip", {"monthly": money, "years": years, "approach": "stepup" if step or "step" in t else "fixed",
                        "step_pct": int(step.group(1) or step.group(2)) if step else 10,
