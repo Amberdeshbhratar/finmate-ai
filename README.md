@@ -1,6 +1,10 @@
 # FinMate AI
 
-An India-first personal finance app with an AI copilot. Money is calculated by code, never by the language model.
+A personal finance app with an AI copilot. Money is calculated by code, never by the language model.
+
+## You can view the website here
+
+[Website link](https://finmate-ai-ecru.vercel.app/)
 
 ## Features
 
